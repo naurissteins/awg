@@ -1,0 +1,12 @@
+project('awg', 'c',
+  version: '0.1.0',
+  default_options: ['c_std=c11', 'warning_level=3'])
+
+version_data = configuration_data()
+version_data.set_quoted('AWG_VERSION', meson.project_version())
+configure_file(output: 'version.h', configuration: version_data)
+
+awg = executable('awg', 'src/main.c', install: true)
+
+test('help', awg, args: ['--help'])
+test('version', awg, args: ['--version'])
