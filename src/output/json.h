@@ -17,6 +17,7 @@ typedef struct {
 bool awg_json_begin(const char *destination, const awg_json_metadata *metadata,
 	awg_json_writer **out, char *error, size_t error_capacity);
 
+/* A rejected point makes the writer unusable; abort it. */
 bool awg_json_point(awg_json_writer *writer, float minimum, float maximum);
 
 /* Commits only a complete document and always releases the writer. */
