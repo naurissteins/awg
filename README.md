@@ -5,7 +5,7 @@ files
 
 ## Build
 
-Requires a C11 compiler, Meson, and Ninja
+Requires a C11 compiler, Meson, Ninja, and libsndfile development files
 
 ```sh
 meson setup build
@@ -19,3 +19,6 @@ meson test -C build --print-errorlogs
 ./build/awg --help
 ./build/awg --version
 ```
+
+The decoder currently accepts 16-bit PCM WAV internally. Audio input is not
+connected to the command line yet.

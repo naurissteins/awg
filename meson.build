@@ -6,7 +6,12 @@ version_data = configuration_data()
 version_data.set_quoted('AWG_VERSION', meson.project_version())
 configure_file(output: 'version.h', configuration: version_data)
 
-awg = executable('awg', 'src/main.c', install: true)
+sndfile_dep = dependency('sndfile', version: '>=1.2.2')
+
+awg = executable('awg', ['src/main.c', 'src/audio/decoder.c'],
+  include_directories: include_directories('src'),
+  dependencies: sndfile_dep,
+  install: true)
 
 test('help', awg, args: ['--help'])
 test('version', awg, args: ['--version'])
