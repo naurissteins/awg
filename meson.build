@@ -9,7 +9,8 @@ configure_file(output: 'version.h', configuration: version_data)
 sndfile_dep = dependency('sndfile', version: '>=1.2.2')
 
 awg = executable('awg',
-  ['src/main.c', 'src/audio/decoder.c', 'src/waveform/reducer.c'],
+  ['src/main.c', 'src/generate.c', 'src/audio/decoder.c',
+    'src/waveform/reducer.c', 'src/output/json.c'],
   include_directories: include_directories('src'),
   dependencies: sndfile_dep,
   install: true)
