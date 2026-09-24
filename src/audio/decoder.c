@@ -68,10 +68,14 @@ static bool validate_riff(int descriptor, uint64_t file_size,
 	bool found_data = false;
 
 	if (file_size < sizeof(header) ||
-		!read_at(descriptor, 0, header, sizeof(header)) ||
-		memcmp(header, "RIFF", 4) != 0 ||
-		memcmp(header + 8, "WAVE", 4) != 0) {
+		!read_at(descriptor, 0, header, sizeof(header))) {
 		set_error(error, error_capacity, "invalid RIFF WAV header");
+		return false;
+	}
+	if (memcmp(header, "RIFF", 4) != 0 ||
+		memcmp(header + 8, "WAVE", 4) != 0) {
+		set_error(error, error_capacity,
+			"unsupported audio: expected RIFF 16-bit PCM WAV");
 		return false;
 	}
 	riff_end = 8u + read_u32_le(header + 4);
