@@ -2,7 +2,8 @@
 /build/
 /build-*/
 /builddir/
-/tests/
+/tests/*
+!/tests/integration.py
 
 /subprojects/*/
 !/subprojects/*.wrap

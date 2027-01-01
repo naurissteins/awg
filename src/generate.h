@@ -2,6 +2,7 @@
 #define AWG_GENERATE_H
 
 #include <stddef.h>
+#include <stdint.h>
 
 typedef enum {
 	AWG_GENERATE_OK,
@@ -10,7 +11,8 @@ typedef enum {
 	AWG_GENERATE_OUTPUT_ERROR,
 } awg_generate_result;
 
+/* A zero span uses the sample-rate-based default. */
 awg_generate_result awg_generate(const char *input, const char *output,
-	char *error, size_t error_capacity);
+	uint32_t frames_per_point, char *error, size_t error_capacity);
 
 #endif

@@ -17,3 +17,4 @@ awg = executable('awg',
 
 test('help', awg, args: ['--help'])
 test('version', awg, args: ['--version'])
+test('cli', find_program('python3'), args: files('tests/integration.py') + [awg])

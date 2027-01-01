@@ -30,14 +30,13 @@ static bool same_existing_file(const char *input, const char *output) {
 }
 
 awg_generate_result awg_generate(const char *input, const char *output,
-	char *error, size_t error_capacity) {
+	uint32_t frames_per_point, char *error, size_t error_capacity) {
 	awg_decoder *decoder = NULL;
 	awg_reducer *reducer = NULL;
 	awg_json_writer *writer = NULL;
 	awg_audio_info audio_info;
 	awg_json_metadata metadata;
 	awg_generate_result status = AWG_GENERATE_OK;
-	uint32_t frames_per_point;
 	uint64_t point_count;
 	char close_error[256] = {0};
 
@@ -52,7 +51,9 @@ awg_generate_result awg_generate(const char *input, const char *output,
 		return AWG_GENERATE_INPUT_ERROR;
 	}
 
-	frames_per_point = (audio_info.sample_rate + 49u) / 50u;
+	if (frames_per_point == 0) {
+		frames_per_point = (audio_info.sample_rate + 49u) / 50u;
+	}
 	point_count = audio_info.reported_frames / frames_per_point +
 		      (audio_info.reported_frames % frames_per_point != 0);
 	if (point_count > AWG_WAVEFORM_MAX_POINTS) {
